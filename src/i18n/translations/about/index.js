@@ -6,7 +6,7 @@ export default {
     },
     description: {
       en: "We are a small family farm in the foothills of the Pohorje mountains in Mislinja, Slovenia, with a history reaching back to the 1800s. We specialize in juice and fruit products from non-commercial, heirloom-variety apples grown in traditional meadow orchards.",
-      sl: "Smo manjša družinska kmetija na Tolstem Vrhu pri Mislinji na obronkih Pohorja, z zgodovina ki sega v 19. stoletje. Ukvarjamo se s predelavo jabolčnega soka, kisa in sorodnih sadnih izdelkov iz starih, nekomercialnih sort jabolk, ki rastejo v naših travniških sadovnjakih.",
+      sl: "Smo manjša družinska kmetija na Tolstem Vrhu pri Mislinji na obronkih Pohorja, z zgodovina ki sega v 19. stoletje. Ukvarjamo se s pridelavo jabolčnega soka, kisa in sorodnih sadnih izdelkov iz starih, nekomercialnih sort jabolk, ki rastejo v naših travniških sadovnjakih.",
     },
   },
   h1: {
@@ -15,7 +15,7 @@ export default {
   },
   intro: {
     en: "We are a small family farm in the foothills of the Pohorje mountains in Mislinja, Slovenia. We specialize in juice, apple cider vinegar, jams, and related fruit products made from heirloom cultivars grown in our meadow orchards.",
-    sl: "Smo manjša družinska kmetija na Tolstem Vrhu pri Mislinji, na obronkih Pohorja. Ukvarjamo se s predelavo jabolčnega soka, jabolčnega kisa, sadnih marmelad in sorodnih sadnih izdelkov iz starih sort sadja, ki raste v naših travniških sadovnjakih.",
+    sl: "Smo manjša družinska kmetija na Tolstem Vrhu pri Mislinji, na obronkih Pohorja. Ukvarjamo se s pridelavo jabolčnega soka, jabolčnega kisa, sadnih marmelad in sorodnih sadnih izdelkov iz starih sort sadja, ki raste v naših travniških sadovnjakih.",
   },
   priRamsakuHeading: {
     en: "Kmetija pri Ramšaku",
