@@ -21,6 +21,7 @@ const routeGroups = {
   },
 
   appleCultivars: {
+    "/sorte": { type: "ambiguous", canonical: {"en": "/en/about/apple-cultivars", "sl": "/sl/o-nas/sorte-jabolk"} },
     "/about/apple-cultivars": { type: "implicit", locale: "en", canonical: "/en/about/apple-cultivars" },
     "/en/about/apple-cultivars": { type: "explicit", locale: "en" },
     "/o-nas/sorte-jabolk": { type: "implicit", locale: "sl", canonical: "/sl/o-nas/sorte-jabolk" },
