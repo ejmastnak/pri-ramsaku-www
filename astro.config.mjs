@@ -1,20 +1,22 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import { LOCALES, DEFAULT_LOCALE, SITEMAP_LOCALE_NAMES } from '/src/i18n/config';
+import { LOCALES, DEFAULT_LOCALE, } from '/src/i18n/config';
 
 import sitemap from "/src/integrations/sitemap.js";
 import redirects from "/src/integrations/redirects.js";
 
 export default defineConfig({
-  trailingSlash: 'ignore',
+  trailingSlash: 'never',
   build: {
-    format: 'directory'
+    format: 'file'
   },
 
   i18n: {
     locales: LOCALES,
     defaultLocale: DEFAULT_LOCALE,
-    routing: "manual",
+    routing: {
+      prefixDefaultLocale: true,
+    },
   },
 
   vite: {

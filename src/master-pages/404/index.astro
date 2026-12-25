@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import apples3Image from '@/assets/img/apples3.png'
+import I18nLink from '@/components/I18nLink.astro'
+import translations from '@/i18n/translations/404/index.js';
+import PageWrapper from '@/shared/PageWrapper.astro'
+import { extractLocaleFromRoute  } from '@/lib/routes.js';
+
+const locale = extractLocaleFromRoute(Astro.url.pathname);
+---
+
+<PageWrapper>
+  <h1 class="text-7xl text-center font-[300]">404</h1>
+  <p class="mt-3 text-center">{translations.description[locale]}</p>
+  <I18nLink className="block mt-5 mx-auto w-fit text-center rounded-lg bg-red-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700" routeGroupName="home">
+    {translations.link[locale]}
+  </I18nLink>
+  <Image src={apples3Image} alt={"Logo of three apples"} class="mt-8 mx-auto w-24"/>
+</PageWrapper>

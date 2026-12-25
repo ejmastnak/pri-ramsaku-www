@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { explicitRoutesForAmbiguousRoute } from '@/lib/routes.js';
+import { LOCALE_NAMES } from "@/i18n/config";
+import apples3Image from '@/assets/img/apples3.png'
+
+const options = explicitRoutesForAmbiguousRoute(Astro.url.pathname)
+---
+
+<!-- Fallback locale menu for non-JS users: allows manually choosing a preferred locale -->
+
+<noscript>
+  <div class="grid place-items-center h-[80vh]">
+    <div>
+      <p class="text-2xl text-center">Choose a language</p>
+      <p class="text-gray-500 text-center">Izberite jezik</p>
+      <ul class="my-6 text-center mx-auto space-y-4">
+        {Object.entries(options).map(([locale, route]) => (
+        <li>
+          <a href={route} class="inline-block w-28 text-center rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+            { LOCALE_NAMES[locale] }
+          </a>
+        </li>
+        ))}
+      </ul>
+      <Image src={apples3Image} alt={"Logo of three apples"} class="mt-10 mx-auto w-24 sm:w-28"/>
+      <p class="absolute bottom-10 left-1/2 -translate-x-1/2 text-center text-sm text-gray-500 max-w-2xl">JavaScript is disabled, so automatic language detection is unavailable. Please select your preferred language manually; the rest of the site works without JavaScript.</p>
+    </div>
+  </div>
+</noscript>

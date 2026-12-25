@@ -5,6 +5,8 @@ import Nav from '@/shared/Nav.astro'
 import Footer from '@/shared/Footer.astro'
 import Redirect from '@/shared/Redirect.astro'
 import ClipPaths from '@/shared/ClipPaths.astro'
+import { normalizeRoute } from "@/lib/routes.js";
+import { DEFAULT_LOCALE, } from "@/i18n/config"
 
 interface Props {
   locale: string,
@@ -13,7 +15,7 @@ interface Props {
 }
 const { locale, head, ambiguousLocale = false } = Astro.props as Props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(normalizeRoute(Astro.url.pathname), Astro.site);
 ---
 <html lang={locale} class="no-js">
   <head>
@@ -36,9 +38,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={head.description[locale]} />
+    <link rel="canonical" href={canonicalURL.href} />
     <link rel="sitemap" href="/sitemap.xml" />
-
-    {Astro.url.pathname != '/' && <link rel="canonical" href={canonicalURL.href} />}
 
     <title>{head.title[locale]} | Pri Ramšaku</title>
 
@@ -63,14 +64,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   </head>
 
-
   <body class="bg-red-50">
     { !ambiguousLocale && <Nav />}
     <main class="mx-auto">
       <slot />
     </main>
     { !ambiguousLocale && <Footer />}
-
     <ClipPaths />
   </body>
 

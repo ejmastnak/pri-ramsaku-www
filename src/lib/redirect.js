@@ -1,5 +1,12 @@
+/**
+  * Contains the client-side logic for redirecting an ambiguous-locale route to
+  * its corresponding explicit-locale route based on clientside heuristics,
+  * e.g. existing locale preference in localStorage, browser's preferred
+  * language in `window.navigator.languages`, etc.
+*/
+
 import { routes } from "@/routes";
-import { normalizeRoute } from "@/lib/routes.js";
+import { normalizeRoute, getExplicitRoute } from "@/lib/routes.js";
 import { LOCALES, DEFAULT_LOCALE, } from "@/i18n/config"
 
 let locale = undefined;
@@ -12,18 +19,22 @@ if (LOCALES.includes(persistedLocale)) {
 
 // No persisted locale found...
 if (!locale) {
-  const browserLocaleRegion = window.navigator.language || window.navigator.userLanguage || DEFAULT_LOCALE
+  const browserLocales = window.navigator.languages || [];
 
-  // e.g. 'en-US' vs 'en'
-  const browserLocale = { locale: browserLocaleRegion, localeNoRegion: browserLocaleRegion.split('-')[0] }
+  // Find highest-preference matching locale
+  for (const browserLocale of browserLocales) {
+    const localeNoRegion = browserLocale.split('-')[0];
 
-  if (LOCALES.includes(browserLocale.locale)) {
-    locale = browserLocale.locale;
-  } else if (LOCALES.includes(browserLocale.localeNoRegion)) {
-    locale = browserLocale.localeNoRegion;
-  } else {
-    locale = DEFAULT_LOCALE;
+    if (LOCALES.includes(browserLocale)) {
+      locale = browserLocale;
+      break;
+    } else if (LOCALES.includes(localeNoRegion)) {
+      locale = localeNoRegion;
+      break;
+    }
   }
+
+  if (!locale) locale = DEFAULT_LOCALE;
 }
 
 // Find and redirect to explicit version of the current ambiguous route
@@ -33,4 +44,7 @@ if (normalized in routes) {
   if (locale in route.canonical) {
     window.location.replace(route.canonical[locale]);
   }
+} else {
+  const route = getExplicitRoute("404", locale);
+  window.location.replace(route);
 }

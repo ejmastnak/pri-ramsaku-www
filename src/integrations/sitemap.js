@@ -15,8 +15,8 @@ function escapeXml(value) {
 }
 
 function normalizePathname(pathname) {
-  if (pathname === "/") return "/";
-  return pathname.endsWith("/") ? pathname : `${pathname}/`;
+  if (pathname === "/" || pathname === "/index.html") return "/";
+  return pathname.replace(/\.html$/, "").replace(/\/$/, "");
 }
 
 function absoluteUrl(site, pathname) {
@@ -157,7 +157,10 @@ function generateSitemap(site, routeGroups, locales) {
   const urls = [];
 
   for (const group of Object.values(routeGroups)) {
-    const entries = Object.entries(group);
+
+    const entries = Object.entries(group).filter(
+      ([, meta]) => meta.excludeFromSitemap !== true
+    );
 
     const explicit = entries.filter(
       ([, meta]) => meta.type === "explicit"
@@ -174,7 +177,11 @@ function generateSitemap(site, routeGroups, locales) {
       ])
     );
 
-    for (const [pathname] of explicit) {
+    // Generate sitemap urls for both explicit and ambiguous routes
+    const sitemapRoutes = [...explicit];
+    if (ambiguous) sitemapRoutes.push(ambiguous);
+
+    for (const [pathname] of sitemapRoutes) {
       const alternateLinks = locales.map((locale) => {
         const href = absoluteUrl(
           site,

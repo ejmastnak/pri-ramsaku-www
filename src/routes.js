@@ -94,6 +94,12 @@ const routeGroups = {
     "/sl/izdelki/po-dogovoru": { type: "explicit", locale: "sl" },
   },
 
+  404: {
+    "/404": { type: "ambiguous", canonical: { "en": "/en/404", "sl": "/sl/404" }, excludeFromSitemap: true, },
+    "/en/404": { type: "explicit", locale: "en", excludeFromSitemap: true, },
+    "/sl/404": { type: "explicit", locale: "sl", excludeFromSitemap: true, },
+  },
+
 };
 
 const routes = Object.assign({}, ...Object.values(routeGroups));

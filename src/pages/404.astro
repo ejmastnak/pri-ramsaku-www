@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import apples3Image from '@/assets/img/apples3.png'
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { DEFAULT_LOCALE, } from "@/i18n/config"
+import translations from '@/i18n/translations/404/index.js';
+---
+
+<BaseLayout locale={DEFAULT_LOCALE} head={translations.head} ambiguousLocale={true} >
+  <noscript>
+    <div class="grid place-items-center h-[80vh]">
+      <div>
+        <h1 class="text-5xl text-center">404</h1>
+
+        <p class="mt-5 text-lg text-center">This page does not exist</p>
+        <p class="text-gray-500 text-center">Ta stran ne obstaja</p>
+
+        <!-- Note the "trick" where the locale is used to generate the link back to the localized home page -->
+        <ul class="my-6 text-center mx-auto space-y-4">
+          {Object.keys(translations.link).map((locale) => (
+          <li>
+            <a href={`/${locale}`} class="block text-center rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700">
+            {translations.link[locale]}
+          </a>
+          </li>
+          ))}
+        </ul>
+        <Image src={apples3Image} alt={"Logo of three apples"} class="mt-10 mx-auto w-24"/>
+      </div>
+    </div>
+  </noscript>
+</BaseLayout>
